@@ -1,4 +1,4 @@
-const CACHE='khartoum-salon-v2';
+const CACHE='khartoum-salon-v5';
 const FILES=['./','index.html','firebase-config.js','manifest.webmanifest','sign.jpg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const CDN=['www.gstatic.com','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
