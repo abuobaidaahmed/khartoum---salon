@@ -74,24 +74,29 @@ tfoot td{font-weight:700}
 .set{display:grid;grid-template-columns:1fr 130px 44px;gap:8px;margin-bottom:8px}
 .lock{max-width:420px;margin:30px auto;text-align:center}.lock h2{margin-bottom:6px}.lock .bar{justify-content:center;margin-top:16px}.lock input{text-align:center;font-size:22px;letter-spacing:6px}.lock .err{color:var(--red);min-height:22px;font-size:14px}
  .foot{border-top:1px solid var(--line);margin-top:10px;padding:16px 14px 28px;text-align:center;font-size:14px;color:var(--mut);line-height:1.8}.foot b{color:var(--ink)}.foot a{color:inherit}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
 #report{display:none}
+#report{color-scheme:light;--bg:#fff;--ink:#14161b;--mut:#5d6470;--line:#e4e6eb;--card:#f6f7f9;--red:#b3122e;--blue:#1c4f8f;--redbg:#fbe9ec;--bluebg:#e7eef8}
+#report .pole{height:8px;margin:0 0 12px}
+#report header{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+#report .rt{text-align:end;font-size:13px;color:var(--mut)}#report .rt b{display:block;font:700 17px "Reem Kufi",sans-serif;color:var(--ink)}
+#report h2{font-size:17px;margin:16px 0 8px;break-after:avoid}
+#report .kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}#report .kpi b{font-size:24px}
+#report .chairs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+#report .chair{min-height:0;padding:10px;grid-template-columns:44px 1fr;break-inside:avoid}#report .chair .c{font-size:12px}#report .chair svg{width:44px;height:44px;color:var(--blue)}
+#report .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#report table{font-size:12px}#report th,#report td{padding:5px 6px}#report tr,.row{break-inside:avoid}
+#report td.num,#report th.num{direction:ltr;text-align:left}
+#report .rows{gap:4px}#report .row{grid-template-columns:50px 1fr 80px;font-size:12px}
+#report .sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px;break-inside:avoid}#report .sig div{border-top:1px solid #999;padding-top:6px;text-align:center;font-size:12px;color:var(--mut)}
+#report .foot{margin-top:16px;padding:10px 0 0;font-size:11px}
 @media print{
   @page{size:A4;margin:12mm}
   body{background:#fff;color:#111}
   body>*:not(#report){display:none!important}
   #report{display:block;font:13px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-#report td.num,#report th.num{direction:ltr;text-align:left}#report th,#report td{padding:5px 6px}
-#report .rh{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #b3122e;padding-bottom:10px;margin-bottom:14px}
-#report .rh img{width:64px;height:64px;border-radius:12px}
-#report .rh h1{font-size:22px;margin:0;color:#b3122e}#report .rh .meta{text-align:end;font-size:12px;color:#444}
-#report h2{font:700 15px "Reem Kufi",sans-serif;margin:16px 0 6px;color:#1c4f8f;break-after:avoid}
-#report .rk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#report .rk div{border:1px solid #ddd;border-radius:8px;padding:8px 10px}#report .rk b{display:block;font-size:18px}
-#report table{font-size:12px;break-inside:auto}#report tr{break-inside:avoid}#report th{background:#f3f4f6;color:#333}
-#report .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#report .sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}#report .sig div{border-top:1px solid #999;padding-top:6px;text-align:center;font-size:12px}
-#report .rf{margin-top:18px;border-top:1px solid #ddd;padding-top:6px;font-size:11px;color:#666;display:flex;justify-content:space-between}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9}
 .toast.on{display:flex}.toast button{min-height:34px;padding:2px 12px;background:transparent;color:var(--bg);border-color:var(--bg)}
 .note{font-size:14px;color:var(--mut)}
@@ -102,7 +107,7 @@ pre,.scroll{overflow-x:auto}
 .work .chairs{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}#entry{position:sticky;top:12px;margin:0}
 @media(max-width:999px){.top{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:minmax(0,1fr)}.work .chairs{grid-template-columns:repeat(3,minmax(0,1fr))}#entry{position:static}}
 @media(max-width:860px){.work .chairs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.chairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.brand img{width:44px;height:44px}h1 small{font-size:13px}.sync{font-size:13px}.kpi{padding:10px}.kpi b{font-size:20px}.kpi span{font-size:13px}.bar>button{flex:1}.chair{grid-template-columns:44px 1fr;min-height:84px;padding:10px}.chair svg{width:44px;height:44px}.line{grid-template-columns:1fr 110px 44px}table{font-size:14px}.row{grid-template-columns:44px 1fr 92px}}
+@media(max-width:600px){#waDay{flex:1 1 100%}.brand img{width:44px;height:44px}h1 small{font-size:13px}.sync{font-size:13px}.kpi{padding:10px}.kpi b{font-size:20px}.kpi span{font-size:13px}.bar>button{flex:1}.chair{grid-template-columns:44px 1fr;min-height:84px;padding:10px}.chair svg{width:44px;height:44px}.line{grid-template-columns:1fr 110px 44px}table{font-size:14px}.row{grid-template-columns:44px 1fr 92px}}
 @media(prefers-reduced-motion:no-preference){.chair,.svc{transition:background .15s,border-color .15s}}
 </style>
 </head>
@@ -116,10 +121,10 @@ pre,.scroll{overflow-x:auto}
 <svg width="0" height="0" style="position:absolute"><symbol id="ch" viewBox="0 0 64 64"><rect x="17" y="6" width="22" height="22" rx="5" fill="currentColor" opacity=".35"/><rect x="13" y="26" width="32" height="10" rx="4" fill="currentColor"/><rect x="9" y="22" width="6" height="14" rx="3" fill="currentColor" opacity=".7"/><rect x="43" y="22" width="6" height="14" rx="3" fill="currentColor" opacity=".7"/><rect x="27" y="36" width="5" height="14" fill="currentColor" opacity=".6"/><rect x="34" y="40" width="14" height="4" rx="2" fill="currentColor" opacity=".5"/><ellipse cx="29.5" cy="54" rx="16" ry="4" fill="currentColor"/></symbol></svg>
 <div class="pole"></div>
 <header>
-  <div class="brand"><img src="icon-192.png" alt="شعار صالون الخرطوم" width="54" height="54"><h1>صالون الخرطوم للحلاقة<small>دفتر الإيرادات والمصروفات · هاتف <span dir="ltr">66931938</span> · س.ت <span dir="ltr">198062</span></small></h1></div>
-  <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">محفوظ على هذا الجهاز</span></div>
+  <a class="brand" href="#today" style="text-decoration:none;color:inherit"><img src="icon-192.png" alt="شعار صالون الخرطوم" width="54" height="54"><h1>صالون الخرطوم للحلاقة<small>دفتر الإيرادات والمصروفات · هاتف <span dir="ltr">66931938</span> · س.ت <span dir="ltr">198062</span></small></h1></a>
+  <div class="hright"><div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">محفوظ على هذا الجهاز</span></div></div>
 </header>
-<nav id="nav"><a href="#today" data-v="today">اليوم</a><a href="#expenses" data-v="expenses">المصروفات</a><a href="#month" data-v="month">التقرير الشهري</a><a href="#settings" data-v="settings">الإعدادات</a></nav>
+<nav id="nav"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>اليوم</a><a href="#expenses" data-v="expenses">المصروفات</a><a href="#month" data-v="month">التقرير الشهري</a><a href="#settings" data-v="settings">الإعدادات</a></nav>
 <main>
 <section class="view" id="v-today">
   <div class="top">
@@ -162,7 +167,7 @@ pre,.scroll{overflow-x:auto}
 </section>
 
 <section class="view" id="v-month">
-  <div class="bar"><label>الشهر<input type="month" id="mon"></label><button class="pri" id="pdf">طباعة / حفظ PDF</button><button class="wa" id="waMon">إرسال الملخص على واتساب</button><button id="csv">تنزيل CSV</button><button id="copy">نسخ الملخص</button></div>
+  <div class="bar"><label>الشهر<input type="month" id="mon"></label><button class="pri" id="savePdf">تحميل PDF</button><button id="pdf">طباعة</button><button class="wa" id="waMon">إرسال الملخص على واتساب</button><button id="copy">نسخ الملخص</button></div>
   <div class="kpis"><div class="kpi in"><span>إيراد الشهر</span><b id="mIn">0</b></div><div class="kpi out"><span>مصروفات الشهر</span><b id="mOut">0</b></div><div class="kpi"><span>صافي الربح</span><b id="mNet">0</b></div></div>
   <div class="grid2">
     <div><h2>الإيراد والمصروف يوماً بيوم</h2><div class="legend"><span><i style="background:var(--blue)"></i>إيراد</span><span><i style="background:var(--red)"></i>مصروف</span></div><div class="rows" id="mDays"></div></div>
@@ -400,30 +405,58 @@ $('waMon').onclick=()=>openWA(summaryText()+'\n\n— LUMIX Salon');
 function buildReport(){
   const a=list(),i=ins(a),o=outs(a),tot=sum(i)||1,[y,m]=subMonth.split('-').map(Number),n=new Date(y,m,0).getDate();
   const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m-1]+' '+y;
-  const tb=(h,rows,f)=>`<table><thead><tr>${h.map((x,k)=>`<th${k?' class="num"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,k)=>`<td${k?' class="num"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody>${f?`<tfoot><tr>${f.map((x,k)=>`<td${k?' class="num"':''}>${x}</td>`).join('')}</tr></tfoot>`:''}</table>`;
-  const days=[...Array(n)].map((_,k)=>{const d=subMonth+'-'+pad(k+1),di=i.filter(t=>t.date===d),dout=o.filter(t=>t.date===d);return[d,new Set(di.map(t=>t.visit)).size,fnum(sum(di)),fnum(sum(dout)),fnum(sum(di)-sum(dout)),sum(di)||sum(dout)]}).filter(r=>r[5]).map(r=>r.slice(0,5));
-  const chairs=S.chairs.map(c=>{const x=i.filter(t=>t.chair===c.id);return[esc(c.name),new Set(x.map(t=>t.visit)).size,x.length,fnum(sum(x)),Math.round(sum(x)/tot*100)+'%']});
-  const pays=['كاش','فورا','بطاقة'].map(p=>{const x=i.filter(t=>t.pay===p);return[p==='بطاقة'?'بطاقة / فيزا':p,x.length,fnum(sum(x))]});
-  const svc=S.services.map(v=>{const x=i.filter(t=>t.service===v.name);return[esc(v.name),x.length,fnum(sum(x))]}).filter(r=>r[1]);
-  const cats=[...new Set(o.map(t=>t.cat))].map(c=>[esc(c),fnum(sum(o.filter(t=>t.cat===c)))]);
+  const ICON='<svg viewBox="0 0 64 64"><rect x="17" y="6" width="22" height="22" rx="5" fill="currentColor" opacity=".35"/><rect x="13" y="26" width="32" height="10" rx="4" fill="currentColor"/><rect x="9" y="22" width="6" height="14" rx="3" fill="currentColor" opacity=".7"/><rect x="43" y="22" width="6" height="14" rx="3" fill="currentColor" opacity=".7"/><rect x="27" y="36" width="5" height="14" fill="currentColor" opacity=".6"/><rect x="34" y="40" width="14" height="4" rx="2" fill="currentColor" opacity=".5"/><ellipse cx="29.5" cy="54" rx="16" ry="4" fill="currentColor"/></svg>';
+  const pay=p=>sum(i.filter(t=>t.pay===p));
+  const days=[...Array(n)].map((_,k)=>{const d=subMonth+'-'+pad(k+1);return{d:k+1,i:sum(i.filter(t=>t.date===d)),o:sum(o.filter(t=>t.date===d))}}).filter(x=>x.i||x.o);
+  const mx=Math.max(1,...days.map(x=>Math.max(x.i,x.o)));
+  const cats=[...new Set(o.map(t=>t.cat))].map(c=>({c,v:sum(o.filter(t=>t.cat===c))})).sort((p,q)=>q.v-p.v);
   const now=new Date();
-  $('report').innerHTML=`<div class="rh"><div style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt=""><div><h1>صالون الخرطوم للحلاقة</h1><div style="font-size:12px;color:#444">هاتف <span dir="ltr">66931938</span> · س.ت <span dir="ltr">198062</span> · الدوحة</div></div></div><div class="meta"><b style="font-size:15px;color:#111">تقرير الإيرادات والمصروفات</b><br>شهر ${MN}<br>تاريخ الإصدار: ${ymd(now)} ${pad(now.getHours())}:${pad(now.getMinutes())}</div></div>
-  <div class="rk"><div>إيراد الشهر<b style="color:#1c4f8f">${fmt(sum(i))}</b></div><div>مصروفات الشهر<b style="color:#b3122e">${fmt(sum(o))}</b></div><div>صافي الربح<b>${fmt(sum(i)-sum(o))}</b></div></div>
-  <div class="two"><div><h2>الإيراد حسب الكرسي</h2>${tb(['الكرسي','الزبائن','الخدمات','الإيراد','النسبة'],chairs,['المجموع',new Set(i.map(t=>t.visit)).size,i.length,fnum(sum(i)),'100%'])}</div>
-  <div><h2>الإيراد حسب طريقة الدفع</h2>${tb(['الطريقة','العمليات','المبلغ'],pays)}<h2>المصروفات حسب البند</h2>${cats.length?tb(['البند','المبلغ'],cats,['المجموع',fnum(sum(o))]):'<p>لا مصروفات</p>'}</div></div>
-  <h2>الخدمات</h2>${svc.length?tb(['الخدمة','عدد المرات','الإيراد'],svc):'<p>لا خدمات مسجّلة</p>'}
-  <h2>الحركة اليومية</h2>${days.length?tb(['التاريخ','الزبائن','الإيراد','المصروفات','الصافي'],days,['المجموع',new Set(i.map(t=>t.visit)).size,fnum(sum(i)),fnum(sum(o)),fnum(sum(i)-sum(o))]):'<p>لا توجد حركة</p>'}
+  $('report').innerHTML=`<div class="pole"></div>
+  <header><div class="brand"><img src="icon-192.png" alt="" width="54" height="54"><h1>صالون الخرطوم للحلاقة<small>دفتر الإيرادات والمصروفات · هاتف <span dir="ltr">66931938</span> · س.ت <span dir="ltr">198062</span></small></h1></div>
+  <div class="rt"><b>التقرير الشهري — ${MN}</b>تاريخ الإصدار: ${ymd(now)} · ${pad(now.getHours())}:${pad(now.getMinutes())}</div></header>
+  <div class="kpis"><div class="kpi in"><span>إيراد الشهر</span><b>${fmt(sum(i))}</b></div><div class="kpi out"><span>مصروفات الشهر</span><b>${fmt(sum(o))}</b></div><div class="kpi"><span>صافي الربح</span><b>${fmt(sum(i)-sum(o))}</b></div></div>
+  <p class="note" style="margin:0 0 6px">كاش ${fmt(pay('كاش'))} · فورا ${fmt(pay('فورا'))} · بطاقة / فيزا ${fmt(pay('بطاقة'))} · عدد الزبائن ${new Set(i.map(t=>t.visit)).size}</p>
+  <h2>الكراسي</h2>
+  <div class="chairs">${S.chairs.map(c=>{const x=i.filter(t=>t.chair===c.id);return `<div class="chair">${ICON}<span class="n">${esc(c.name)}</span><span class="v">${fmt(sum(x))}</span><span class="c">${new Set(x.map(t=>t.visit)).size} زبون · ${x.length} خدمة · ${Math.round(sum(x)/tot*100)}%</span></div>`}).join('')}</div>
+  <div class="grid2">
+    <div><h2>الإيراد حسب طريقة الدفع</h2><table><tbody>${['كاش','فورا','بطاقة'].map(p=>`<tr><td>${p==='بطاقة'?'بطاقة / فيزا':p}</td><td class="num">${fnum(pay(p))}</td><td class="num">${Math.round(pay(p)/tot*100)}%</td></tr>`).join('')}</tbody></table></div>
+    <div><h2>المصروفات حسب البند</h2>${cats.length?`<table><tbody>${cats.map(x=>`<tr><td>${esc(x.c)}</td><td class="num">${fnum(x.v)}</td></tr>`).join('')}</tbody><tfoot><tr><td>المجموع</td><td class="num">${fnum(sum(o))}</td></tr></tfoot></table>`:'<div class="empty">لا مصروفات</div>'}</div>
+  </div>
+  <h2>تفصيل الشهر: الكرسي × الخدمة</h2>${matrix(i)}
+  <h2>الإيراد والمصروف يوماً بيوم</h2><div class="legend"><span><i style="background:var(--blue)"></i>إيراد</span><span><i style="background:var(--red)"></i>مصروف</span><span>الرقم على اليسار = صافي اليوم</span></div>
+  <div class="rows">${days.length?days.map(x=>`<div class="row"><span>يوم ${x.d}</span><span class="track"><i style="width:${x.i/mx*100}%"></i><i class="o" style="width:${x.o/mx*100}%"></i></span><span class="num" dir="ltr">${fnum(x.i-x.o)}</span></div>`).join(''):'<div class="empty">لا توجد حركة</div>'}</div>
   <div class="sig"><div>توقيع المسؤول</div><div>توقيع صاحب المحل</div></div>
-  <div class="rf"><span>صادر من نظام LUMIX Salon · الإصدار 1.0</span><span>© ${now.getFullYear()} LUMIX AI — جميع الحقوق محفوظة</span></div>`;
+  <div class="foot"><b>LUMIX Salon</b> · نظام إدارة الصالونات · الإصدار 1.0<br>© ${now.getFullYear()} LUMIX AI — جميع الحقوق محفوظة</div>`;
+  return 'تقرير صالون الخرطوم - '+MN;
 }
-$('pdf').onclick=()=>{buildReport();setTimeout(()=>window.print(),300)};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText());toast('نُسخ الملخص — الصقه في واتساب أو أي مكان')}catch(e){toast('تعذّر النسخ')}};
-$('csv').onclick=async()=>{
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['التاريخ','النوع','الكرسي','الخدمة/البند','الوصف','الدفع','الكمية','المبلغ'],...list().sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type==='in'?'إيراد':'مصروف',t.type==='in'?chairName(t.chair):'',t.service||t.cat,t.note||'',t.pay||'',t.qty||1,t.amount])];
-  const data='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=`salon-khartoum-${subMonth}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){toast('تعذّر التنزيل — استخدم «نسخ الملخص»')}
+const loadJS=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+$('savePdf').onclick=async()=>{
+  const btn=$('savePdf'),lbl=btn.textContent;btn.disabled=true;btn.textContent='جارٍ تجهيز الملف…';
+  const el=$('report'),name=buildReport(),W=794;
+  try{
+    await Promise.all([loadJS('jspdf.min.js'),loadJS('screenshot.min.js')]);
+    el.style.cssText='display:block;position:fixed;top:0;left:-20000px;width:'+W+'px;background:#fff;padding:0;font:13px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif';
+    await document.fonts.ready;await Promise.all([...el.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    const top0=el.getBoundingClientRect().top,H=el.scrollHeight;
+    const cuts=[...new Set([...el.querySelectorAll('h2,tr,.row,.chair,.kpis,.grid2,.sig,.foot,.legend,p,.empty')].map(x=>Math.round(x.getBoundingClientRect().top-top0)))].sort((p,q)=>p-q);
+    const scale=2,canvas=await modernScreenshot.domToCanvas(el,{scale,backgroundColor:'#ffffff',width:W,height:H,style:{position:'static',left:'0',top:'0',margin:'0'}});
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    const mm=190/W,pageH=Math.floor(277/mm);let start=0,first=true;
+    while(start<H-4){
+      let end=start+pageH;
+      if(end<H){const c=cuts.filter(x=>x>start+150&&x<=end);if(c.length)end=c[c.length-1]}else end=H;
+      const sl=document.createElement('canvas');sl.width=canvas.width;sl.height=Math.round((end-start)*scale);
+      sl.getContext('2d').drawImage(canvas,0,Math.round(start*scale),canvas.width,sl.height,0,0,canvas.width,sl.height);
+      if(!first)pdf.addPage();first=false;
+      pdf.addImage(sl.toDataURL('image/jpeg',0.92),'JPEG',10,10,190,(end-start)*mm);
+      start=end;
+    }
+    pdf.save(name+'.pdf');toast('تم تحميل التقرير');
+  }catch(e){toast('تعذّر تجهيز الملف — استخدم زر «طباعة» ثم «حفظ بصيغة PDF»')}
+  finally{el.style.cssText='';btn.disabled=false;btn.textContent=lbl}
 };
+$('pdf').onclick=()=>{const t0=document.title;document.title=buildReport();setTimeout(()=>{window.print();setTimeout(()=>document.title=t0,1000)},400)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText());toast('نُسخ الملخص — الصقه في واتساب أو أي مكان')}catch(e){toast('تعذّر النسخ')}};
 
 /* ---------- settings ---------- */
 function renderSettings(){
@@ -478,7 +511,7 @@ function route(){view=['today','expenses','month','settings'].includes(location.
   if(PROT.includes(view)&&!unlocked()){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-lock'));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));renderLock();return}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));render()}
-addEventListener('hashchange',route);$('yr').textContent=new Date().getFullYear();
+addEventListener('hashchange',route);document.querySelectorAll('a[href="#today"]').forEach(a=>a.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'})));$('yr').textContent=new Date().getFullYear();
 watch(sel.slice(0,7));route();
 }
 </script>
