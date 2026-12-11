@@ -72,6 +72,7 @@ tfoot td{font-weight:700}
 .row .num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 .set{display:grid;grid-template-columns:1fr 130px 44px;gap:8px;margin-bottom:8px}
+.lock{max-width:420px;margin:30px auto;text-align:center}.lock h2{margin-bottom:6px}.lock .bar{justify-content:center;margin-top:16px}.lock input{text-align:center;font-size:22px;letter-spacing:6px}.lock .err{color:var(--red);min-height:22px;font-size:14px}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9}
 .toast.on{display:flex}.toast button{min-height:34px;padding:2px 12px;background:transparent;color:var(--bg);border-color:var(--bg)}
 .note{font-size:13px;color:var(--mut)}
@@ -137,6 +138,17 @@ pre,.scroll{overflow-x:auto}
   <h2 style="margin-top:24px">تفصيل الشهر: الكرسي × الخدمة</h2><div class="scroll" id="mMx"></div>
 </section>
 
+<section class="view" id="v-lock">
+  <div class="lock panel">
+    <h2 id="lkT">قسم الإدارة</h2>
+    <p class="note" id="lkD"></p>
+    <input type="password" id="lkP" inputmode="numeric" autocomplete="off" placeholder="الرمز السري">
+    <input type="password" id="lkP2" inputmode="numeric" autocomplete="off" placeholder="أعد كتابة الرمز" style="margin-top:8px">
+    <p class="err" id="lkE"></p>
+    <button class="pri" id="lkB" style="width:100%">دخول</button>
+  </div>
+</section>
+
 <section class="view" id="v-settings">
   <div class="grid2">
     <div class="panel"><h2>الخدمات والأسعار الافتراضية</h2><div id="sSvcs"></div><button id="addSvc">+ خدمة جديدة</button></div>
@@ -147,6 +159,11 @@ pre,.scroll{overflow-x:auto}
     </div>
   </div>
   <button class="blu" id="sSave">حفظ الإعدادات</button> <span class="note" id="sMsg"></span>
+  <div class="panel" style="margin-top:22px"><h2>الرمز السري للإدارة</h2>
+    <p class="note">يحمي «التقرير الشهري» و«الإعدادات». اليوم والمصروفات متاحة للجميع.</p>
+    <div class="bar"><label style="flex:1 1 160px">رمز جديد<input type="password" id="pnN" inputmode="numeric" autocomplete="off"></label><label style="flex:1 1 160px">أعد كتابته<input type="password" id="pnN2" inputmode="numeric" autocomplete="off"></label><button id="pnSave">تغيير الرمز</button><button class="pri" id="pnLock">قفل الإدارة الآن</button></div>
+    <span class="note" id="pnMsg"></span>
+  </div>
   <p class="note">الأسعار المبدئية أمثلة فقط؛ عدّلها حسب تسعيرة الصالون. البيانات تُحفظ في قاعدة بيانات الصالون وتظهر على الكمبيوتر والآيباد والجوال.</p>
 </section>
 </main>
@@ -182,16 +199,16 @@ function goLocal(){
   const m=subMonth;subMonth='';watch(m);
 }
 async function putTx(o){
-  if(db){try{await db.collection('tx').doc(o.id).set(o);return}catch(e){goLocal()}}
+  if(db){db.collection('tx').doc(o.id).set(o).catch(e=>toast(e&&e.code==='permission-denied'?'رفضت قاعدة البيانات الحفظ':'تعذّر الحفظ'));return}
   L.tx[o.id]=o.demo?o:{...o,_local:1};saveLocal(L);if(!db)localMonth();
 }
 async function delTx(id){
   if(L.tx[id]){delete L.tx[id];saveLocal(L);if(!db)localMonth()}
-  if(db){try{await db.collection('tx').doc(id).delete()}catch(e){toast('تعذّر الحذف')}}
+  if(db){db.collection('tx').doc(id).delete().catch(()=>toast('تعذّر الحذف'))}
 }
 async function putSettings(){
   L.settings=S;saveLocal(L);
-  if(db){try{await db.doc('settings/main').set(S)}catch(e){goLocal()}}
+  if(db){db.doc('settings/main').set(S).catch(()=>toast('تعذّر حفظ الإعدادات'))}
 }
 function watch(m){
   if(m===subMonth)return;subMonth=m;
@@ -205,9 +222,10 @@ function watch(m){
     if(!C||!C.apiKey||!window.firebase){$('syncTxt').textContent='غير متصل بقاعدة البيانات — محفوظ على هذا الجهاز فقط';return}
     if(!firebase.apps.length)firebase.initializeApp(C);
     const d=firebase.firestore();
+    try{await d.enablePersistence({synchronizeTabs:true})}catch(e){}
     db=d;
-    $('dot').classList.add('on');$('syncTxt').textContent='متزامن بين الأجهزة';
-    unsubS=db.doc('settings/main').onSnapshot(sn=>{if(sn.exists){S=mig(sn.data());L.settings=S;saveLocal(L);render()}},e=>{if(e&&e.code==='permission-denied')toast('رفضت قاعدة البيانات الوصول — راجع قواعد Firestore');else toast('تعذّر الاتصال بقاعدة البيانات')});
+    netStatus();addEventListener('online',netStatus);addEventListener('offline',netStatus);
+    unsubS=db.doc('settings/main').onSnapshot(sn=>{if(sn.exists){S=mig(sn.data());L.settings=S;saveLocal(L)}sLoaded=true;render()},e=>{if(e&&e.code==='permission-denied')toast('رفضت قاعدة البيانات الوصول — راجع قواعد Firestore');else toast('تعذّر الاتصال بقاعدة البيانات')});
     const pend=Object.values(L.tx).filter(t=>t._local);
     for(const t of pend){const c={...t};delete c._local;try{await db.collection('tx').doc(c.id).set(c);delete L.tx[c.id]}catch(e){}}
     saveLocal(L);
@@ -359,12 +377,40 @@ $('addCat').onclick=()=>{S.cats.push('بند جديد');renderSettings()};
 $('sSave').onclick=async()=>{S.services=S.services.filter(s=>s.name.trim());S.cats=S.cats.filter(c=>c.trim());await putSettings();$('sMsg').textContent='حُفظت الإعدادات';render()};
 
 /* ---------- routing ---------- */
-let view='today';
+let view='today',sLoaded=false;
+function netStatus(){const on=navigator.onLine;$('dot').classList.toggle('on',on);$('syncTxt').textContent=on?'متزامن بين الأجهزة':'بدون إنترنت — يُحفظ على الجهاز ويُرفع تلقائياً عند عودة الاتصال'}
+const PROT=['month','settings'],AK='khartoum_admin';
+async function hashPin(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('khartoum-salon:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const unlocked=()=>{try{return !!S.pinHash&&sessionStorage.getItem(AK)===S.pinHash}catch(e){return false}};
+const setUnlocked=h=>{try{h?sessionStorage.setItem(AK,h):sessionStorage.removeItem(AK)}catch(e){}};
+function renderLock(){
+  const ready=sLoaded||!db,has=!!S.pinHash;
+  $('lkT').textContent=!ready?'جارٍ التحميل…':has?'قسم الإدارة مقفل':'أنشئ رمزاً سرياً للإدارة';
+  $('lkD').textContent=!ready?'':has?'أدخل الرمز السري لفتح «التقرير الشهري» و«الإعدادات».':'هذه أول مرة: اختر رمزاً من 4 أرقام أو أكثر لحماية التقرير الشهري والإعدادات. احفظه جيداً.';
+  $('lkP2').hidden=!ready||has;$('lkP').hidden=!ready;$('lkB').hidden=!ready;
+  $('lkB').textContent=has?'دخول':'حفظ الرمز والدخول';
+}
+$('lkB').onclick=async()=>{
+  const p=$('lkP').value.trim();$('lkE').textContent='';
+  if(p.length<4){$('lkE').textContent='الرمز 4 أرقام على الأقل';return}
+  const h=await hashPin(p);
+  if(S.pinHash){if(h!==S.pinHash){$('lkE').textContent='الرمز غير صحيح';$('lkP').value='';return}}
+  else{if(p!==$('lkP2').value.trim()){$('lkE').textContent='الرمزان غير متطابقين';return}S.pinHash=h;await putSettings()}
+  setUnlocked(h);$('lkP').value='';$('lkP2').value='';route();
+};
+$('lkP').onkeydown=$('lkP2').onkeydown=e=>{if(e.key==='Enter')$('lkB').click()};
+$('pnSave').onclick=async()=>{const a=$('pnN').value.trim(),b=$('pnN2').value.trim();
+  if(a.length<4){$('pnMsg').textContent='الرمز 4 أرقام على الأقل';return}
+  if(a!==b){$('pnMsg').textContent='الرمزان غير متطابقين';return}
+  S.pinHash=await hashPin(a);await putSettings();setUnlocked(S.pinHash);$('pnN').value='';$('pnN2').value='';$('pnMsg').textContent='تم تغيير الرمز'};
+$('pnLock').onclick=()=>{setUnlocked(null);location.hash='#today'};
 function render(){
+  if(PROT.includes(view)&&!unlocked()){renderLock();return}
   if(view==='today')renderToday();if(view==='expenses')renderExp();if(view==='month')renderMonth();if(view==='settings')renderSettings();
 }
 function go(){watch(sel.slice(0,7));render()}
 function route(){view=['today','expenses','month','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  if(PROT.includes(view)&&!unlocked()){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-lock'));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));renderLock();return}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));render()}
 addEventListener('hashchange',route);
